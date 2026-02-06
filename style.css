@@ -1,0 +1,108 @@
+/* GENEL STİLLER */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    color: #333;
+}
+
+.team-header {
+    background: #11471d;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FLEXBOX KONTEYNER [cite: 8] */
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 50px 20px;
+}
+
+/* KART YAPISI VE 3D TRANSFORMS [cite: 42] */
+.card {
+    width: 300px;
+    height: 400px;
+    perspective: 1000px; /* 3D derinlik hissi */
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d; /* Çocukları 3D düzlemde tutar */
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg); /* Hover efekti: Kartı döndür [cite: 21] */
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Arka yüzü gizle [cite: 42] */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    background: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-front img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid #f1f1f1;
+}
+
+/* ARKA YÜZ VE PARLAYAN SERTİFİKA [cite: 32] */
+.card-back {
+    transform: rotateY(180deg); /* Arka yüzü ters çevir [cite: 42] */
+    background: #fdfdfd;
+    text-align: center;
+}
+
+.cert-badge {
+    margin-top: 15px;
+}
+
+.cert-badge img {
+    width: 130px; /* Sertifika büyütüldü */
+    border-radius: 8px;
+    /* Parlama Efekti */
+    box-shadow: 0 0 15px rgba(30, 120, 148, 0.4);
+    transition: all 0.4s ease;
+}
+
+/* Sertifika Üzerine Gelince Parlama Artışı */
+.card:hover .cert-badge img {
+    box-shadow: 0 0 35px rgba(231, 241, 89, 0.9);
+    transform: scale(1.05);
+}
+
+.cert-badge span {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 5px;
+}
